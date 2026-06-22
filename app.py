@@ -80,7 +80,7 @@ def summarize_document(text: str, api_key: str) -> str:
     with client.messages.stream(
         model="claude-opus-4-8",
         max_tokens=4096,
-        thinking={"type": "adaptive"},
+        thinking={"type": "enabled", "budget_tokens": 8000},
         system=SYSTEM_PROMPT,
         messages=[
             {
